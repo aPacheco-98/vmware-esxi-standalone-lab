@@ -1,0 +1,22 @@
+flowchart TD
+    PC["Equipo físico<br/>VMware Workstation"]
+    
+    PC --> VMNET8["Red NAT VMnet8<br/>192.168.2.0/24"]
+    
+    VMNET8 --> ESXI01["ESXi-01<br/>192.168.2.10<br/>esxi-01.lab.local"]
+    VMNET8 --> ESXI02["ESXi-02<br/>192.168.2.11<br/>esxi-02.lab.local"]
+    
+    ESXI01 --> VSW1["vSwitch0"]
+    ESXI02 --> VSW2["vSwitch0"]
+    
+    VSW1 --> MGMT1["Management Network"]
+    VSW1 --> VMNET1["VM Network"]
+    VSW1 --> SERVERS1["PG-SERVERS"]
+    VSW1 --> CLIENTS1["PG-CLIENTS"]
+    
+    VSW2 --> MGMT2["Management Network"]
+    VSW2 --> VMNET2["VM Network"]
+    VSW2 --> SERVERS2["PG-SERVERS"]
+    VSW2 --> CLIENTS2["PG-CLIENTS"]
+    
+    SERVERS1 --> SRVLINUX["SRV-LINUX-01<br/>Ubuntu Server 24.04<br/>IP DHCP 192.168.2.132/24"]
